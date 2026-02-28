@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/**/*.js", "use": "@vercel/node" },
+    { "src": "**/*", "use": "@vercel/static" }
+  ],
+  "routes": [
+    {
+      "src": "/api/boards",
+      "dest": "/api/boards.js"
+    },
+    {
+      "src": "/api/boards/(?<id>[^/]+)",
+      "dest": "/api/boards.js?id=$id"
+    },
+    {
+      "src": "/api/lists",
+      "dest": "/api/lists.js"
+    },
+    {
+      "src": "/api/lists/reorder",
+      "dest": "/api/lists.js?reorder=true"
+    },
+    {
+      "src": "/api/lists/(?<id>[^/]+)",
+      "dest": "/api/lists.js?id=$id"
+    },
+    {
+      "src": "/api/tasks",
+      "dest": "/api/tasks.js"
+    },
+    {
+      "src": "/api/tasks/bulk",
+      "dest": "/api/tasks.js?bulk=true"
+    },
+    {
+      "src": "/api/tasks/reorder",
+      "dest": "/api/tasks.js?reorder=true"
+    },
+    {
+      "src": "/api/tasks/completed/(?<listId>[^/]+)",
+      "dest": "/api/tasks.js?action=completed&listId=$listId"
+    },
+    {
+      "src": "/api/tasks/(?<id>[^/]+)",
+      "dest": "/api/tasks.js?id=$id"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ]
+}

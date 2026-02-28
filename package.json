@@ -1,0 +1,9 @@
+{
+  "name": "tasksapp",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "mongodb": "^6.21.0",
+    "vercel": "^50.25.4"
+  }
+}
